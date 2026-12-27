@@ -12,7 +12,10 @@
     "typecheck": "nuxt typecheck",
     "test:holidays": "tsx --test tests/holiday-snapshot.test.ts",
     "db:validate": "prisma validate",
-    "db:generate": "prisma generate"
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:import-holidays": "tsx scripts/import-holidays.ts",
+    "test:holidays:api": "tsx --test tests/holiday-api.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^6.0.0",

@@ -12,6 +12,9 @@ export default defineNuxtConfig({
     componentDir: '@/components/ui'
   },
   css: ['~/assets/css/main.css'],
+  nitro: {
+    serverAssets: [{ baseName: 'certs', dir: './prisma/certs' }]
+  },
   vite: {
     plugins: [tailwindcss()]
   }
