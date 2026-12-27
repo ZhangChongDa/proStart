@@ -3,9 +3,19 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { holidaySnapshotSchema } from '../shared/holiday-snapshot'
 import { serializeHolidaySnapshot } from '../server/database/holiday-snapshot'
+import { decodeDatabaseCertificate } from '../server/database/certificate'
 
 const snapshot = JSON.parse(readFileSync(new URL('./fixtures/holiday-snapshot/cn-2027.json', import.meta.url), 'utf8'))
 const invalidCases = JSON.parse(readFileSync(new URL('./fixtures/holiday-snapshot/invalid-cases.json', import.meta.url), 'utf8'))
+const certificateInputs = JSON.parse(readFileSync(new URL('./fixtures/holiday-snapshot/certificate-inputs.json', import.meta.url), 'utf8'))
+
+test('decode both development text and Nitro binary certificate assets', () => {
+  assert.equal(decodeDatabaseCertificate(certificateInputs.text), certificateInputs.text)
+  assert.equal(decodeDatabaseCertificate(new TextEncoder().encode(certificateInputs.text)), certificateInputs.text)
+  for (const invalid of certificateInputs.invalid) {
+    assert.throws(() => decodeDatabaseCertificate(invalid), /DATABASE_CERTIFICATE_MISSING/)
+  }
+})
 
 test('user snapshot contains 35 correctly typed rows', () => {
   const parsed = holidaySnapshotSchema.parse(snapshot)

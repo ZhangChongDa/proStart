@@ -1,0 +1,4 @@
+{
+  "text": "-----BEGIN CERTIFICATE-----\nfixture-for-decoding-only\n-----END CERTIFICATE-----\n",
+  "invalid": [null, "", "not a certificate", 123]
+}

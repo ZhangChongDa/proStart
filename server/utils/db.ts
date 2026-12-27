@@ -1,5 +1,6 @@
 import { useStorage } from 'nitropack/runtime'
 import { createDatabaseClient } from '../database/client'
+import { decodeDatabaseCertificate } from '../database/certificate'
 
 type Database = ReturnType<typeof createDatabaseClient>
 const globalDatabase = globalThis as typeof globalThis & { holidayDatabase?: Promise<Database> }
@@ -7,8 +8,7 @@ const globalDatabase = globalThis as typeof globalThis & { holidayDatabase?: Pro
 export function getDatabase(): Promise<Database> {
   if (!globalDatabase.holidayDatabase) {
     globalDatabase.holidayDatabase = (async () => {
-      const ca = await useStorage('assets:certs').getItem<string>('prod-ca-2021.crt')
-      if (!ca) throw new Error('DATABASE_CERTIFICATE_MISSING')
+      const ca = decodeDatabaseCertificate(await useStorage('assets:certs').getItemRaw('prod-ca-2021.crt'))
       return createDatabaseClient(process.env.DATABASE_URL ?? '', ca)
     })().catch((error) => {
       globalDatabase.holidayDatabase = undefined
