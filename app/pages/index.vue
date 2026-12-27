@@ -3,9 +3,8 @@ import { Bold, Check, ChevronDown, Italic, RotateCcw, Type, Underline } from '@l
 import { useSessionStorage } from '@vueuse/core'
 import { cn } from '@/lib/utils'
 
-useHead({ title: 'Hello World' })
-
 const chinese = useState('preview-zh', () => useRequestHeader('accept-language')?.startsWith('zh') ?? false)
+useHead(() => ({ title: 'Hello World', htmlAttrs: { lang: chinese.value ? 'zh-CN' : 'en' } }))
 const labels = chinese.value
   ? { size: '字号比例', format: '文本格式', bold: '加粗', italic: '斜体', underline: '下划线', color: '文字颜色', reset: '重置样式' }
   : { size: 'Text size', format: 'Text formatting', bold: 'Bold', italic: 'Italic', underline: 'Underline', color: 'Text color', reset: 'Reset styles' }
@@ -35,8 +34,8 @@ function selectColor(value: unknown) {
 </script>
 
 <template>
-  <main class="grid min-h-dvh grid-rows-[1fr_auto_1fr] justify-items-center bg-background px-4 py-8 text-foreground">
-    <div class="row-start-2 text-center text-4xl sm:text-6xl">
+  <main class="flex min-h-dvh flex-col items-center bg-background px-4 py-12 text-foreground sm:px-8 sm:py-16">
+    <div class="text-center text-4xl sm:text-6xl">
       <h1
         :style="{ fontSize: preview.size[0] + '%' }"
         :class="cn(
@@ -54,7 +53,7 @@ function selectColor(value: unknown) {
     <div
       role="group"
       :aria-label="labels.format"
-      class="row-start-3 mt-9 flex flex-col items-center self-start rounded-2xl bg-card p-2 text-card-foreground shadow-lg shadow-foreground/8 ring-1 ring-border sm:flex-row sm:gap-2"
+      class="mt-9 flex max-w-full flex-col items-center rounded-2xl bg-card p-2 text-card-foreground shadow-lg shadow-foreground/8 ring-1 ring-border sm:flex-row sm:gap-2"
     >
       <div class="flex w-full items-center gap-3 px-3 sm:w-52">
         <Type aria-hidden="true" class="size-4 shrink-0" />
@@ -109,6 +108,10 @@ function selectColor(value: unknown) {
           <RotateCcw aria-hidden="true" />
         </UiButton>
       </div>
+    </div>
+
+    <div class="mt-16 flex w-full min-w-0 justify-center sm:mt-20">
+      <HolidayTable />
     </div>
   </main>
 </template>

@@ -4,7 +4,7 @@
 | --- | --- |
 | STEP-01 数据底座与合约 | VERIFIED |
 | STEP-02 云端导入与 API | VERIFIED |
-| STEP-03 首页展示与验收 | PENDING |
+| STEP-03 首页展示与验收 | VERIFIED |
 
 ## 初始检查点
 
@@ -33,3 +33,23 @@
 2. RED：生产预览 API 测试 2/2 失败（503）；GREEN：解码夹具测试通过，合约测试合计 7/7，类型检查与生产构建通过，生产预览 API 测试 2/2 通过。
 3. 证书解码夹具仅用于字节/文本差异和无效输入测试；真实生产预览连接 Supabase，保留 CA 校验。未修复本机 Prisma CLI 原生引擎的证书信任问题。
 4. 唯一下一步完成 STEP-03 的最终 UI 验收。
+
+## STEP-03 检查点
+
+1. 首页保留 Hello World 工具栏，新增每节日一行的 shadcn 表格，展示日期、原名和类型，支持全部及三种类型筛选、刷新、加载、空状态和失败重试。单色主题沿用现有 CSS。
+2. `yarn typecheck`、`yarn build` exit 0；`yarn test:holidays` 7/7；`HOLIDAY_TEST_BASE_URL=http://127.0.0.1:3003 yarn test:holidays:api` 2/2。Impeccable detector 返回 []。浏览器筛选实际行数 35 / 18 / 13 / 4，刷新后 35；375px / 1440px、zh/en、light/dark 检查无页面横向溢出，主控件高度 >=44px。英文手机分类标签修复了固定高度裁切，复查无裁切。未向客户端构建包含私有环境变量值。
+3. 成功链路为真实 Supabase；loading、empty、503 使用 tests/helpers/holiday-preview-proxy.mjs 与 tests/fixtures/holiday-snapshot/ 下数据验证，仅限本地测试工具，未接入生产。截图 /tmp/proStart-holidays-mobile.jpg、/tmp/proStart-holidays-desktop.jpg。构建通过但未部署；来源数据仍是用户提供的 PARTIAL 手工快照，未另行核验。Prisma 原生 CLI P1011 遗留项见 STEP-02。
+4. 唯一下一步是用户在 http://127.0.0.1:3001/ 查看表格；本任务不推送或部署。
+
+## 本地验证方法
+
+- `yarn dev --host 127.0.0.1 --port 3001`：实际项目首页。
+- `yarn build` 后运行 `PORT=3003 HOST=127.0.0.1 node --env-file=.env.development .output/server/index.mjs`：生产构建预览。
+- `node tests/helpers/holiday-preview-proxy.mjs`：在 3002 端口代理生产预览并使用英文请求；访问 `/__fixture/error`、`/__fixture/empty`、`/__fixture/loading` 后点击 Refresh 验证对应状态，`/__fixture/english` 恢复真实读取。测试工具只监听回环地址。
+- `0e979c2` 数据底座；`466f6d4` 导入与 API；`046875f` Nitro 证书解码回归；首页提交随本检查点落盘。
+
+## 独立完工审查
+
+- 结论 PASS，无阻塞项。只读核对功能、工程边界与两张英文浅色截图，独立运行合约测试 7/7。
+- 审查未重复运行真实数据库/API、中文/深色和交互状态；这些依据主会话实测。未部署或推送远程。
+- 主会话在组件全部生成后重启本地开发服务器，以刷新 shadcn-nuxt 自动导入注册。
