@@ -4,6 +4,15 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  runtimeConfig: {
+    serviceApiKey: '',
+    supabaseSecretKey: '',
+    public: {
+      apiBase: '/api',
+      supabaseUrl: '',
+      supabasePublishableKey: ''
+    }
+  },
   modules: ['shadcn-nuxt'],
   // shadcn-nuxt discovers component exports during module setup.
   watch: [/^components\/ui\/[^/]+\/index\.ts$/],
