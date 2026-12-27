@@ -1,0 +1,34 @@
+{
+  "name": "proStart",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^6.0.0",
+    "@lucide/vue": "^1.96.0",
+    "@tailwindcss/vite": "^4",
+    "@vueuse/core": "^15.1.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "nuxt": "^4.7.1",
+    "reka-ui": "^2.13.0",
+    "shadcn-vue": "^2.9.0",
+    "tailwindcss": "^4",
+    "tw-animate-css": "^1.5.0",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  },
+  "packageManager": "yarn@4.19.0",
+  "devDependencies": {
+    "shadcn-nuxt": "^2.9.0",
+    "supabase": "^3.8.0",
+    "vite": "^8.4.6"
+  }
+}
