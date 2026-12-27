@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "CN",
+  "countryName": "China",
+  "year": 2027,
+  "source": {
+    "provider": "timeanddate.com",
+    "sourceUrl": "https://www.timeanddate.com/holidays/china/2027",
+    "retrievedAt": "2026-09-06",
+    "sourceKind": "MANUAL_SNAPSHOT"
+  },
+  "coverage": {
+    "status": "PARTIAL",
+    "level": "NATIONAL_ONLY",
+    "notes": "Timeanddate rows classified as National Holiday, Nationwide Holiday, Government Holiday, Public Holiday, Federal/Gazetted/Central Government Holiday, Observance, or Season; regional, optional, restricted, bank (except UK statutory bank holidays), working-day, clock-change, and other non-countrywide categories excluded."
+  },
+  "holidays": [
+    {
+      "name": "New Year's Day",
+      "date": "2027-01-01",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "Spring Festival Eve",
+      "date": "2027-02-05",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "Chinese New Year",
+      "date": "2027-02-06",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "Spring Festival Holiday",
+      "date": "2027-02-07",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "Spring Festival Holiday",
+      "date": "2027-02-08",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "Spring Festival Holiday",
+      "date": "2027-02-09",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "Spring Festival Holiday",
+      "date": "2027-02-10",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "Spring Festival Holiday",
+      "date": "2027-02-11",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "Lantern Festival",
+      "date": "2027-02-20",
+      "calendarType": "OBSERVANCE"
+    },
+    {
+      "name": "Zhonghe Festival",
+      "date": "2027-03-09",
+      "calendarType": "OBSERVANCE"
+    },
+    {
+      "name": "Arbor Day",
+      "date": "2027-03-12",
+      "calendarType": "OBSERVANCE"
+    },
+    {
+      "name": "March Equinox",
+      "date": "2027-03-21",
+      "calendarType": "SEASON"
+    },
+    {
+      "name": "Qing Ming Jie",
+      "date": "2027-04-05",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "Labour Day",
+      "date": "2027-05-01",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "Children's Day",
+      "date": "2027-06-01",
+      "calendarType": "OBSERVANCE"
+    },
+    {
+      "name": "Dragon Boat Festival",
+      "date": "2027-06-09",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "June Solstice",
+      "date": "2027-06-21",
+      "calendarType": "SEASON"
+    },
+    {
+      "name": "CPC Founding Day",
+      "date": "2027-07-01",
+      "calendarType": "OBSERVANCE"
+    },
+    {
+      "name": "Maritime Day",
+      "date": "2027-07-11",
+      "calendarType": "OBSERVANCE"
+    },
+    {
+      "name": "Army Day",
+      "date": "2027-08-01",
+      "calendarType": "OBSERVANCE"
+    },
+    {
+      "name": "Chinese Valentine's Day",
+      "date": "2027-08-08",
+      "calendarType": "OBSERVANCE"
+    },
+    {
+      "name": "Spirit Festival",
+      "date": "2027-08-16",
+      "calendarType": "OBSERVANCE"
+    },
+    {
+      "name": "Teachers' Day",
+      "date": "2027-09-10",
+      "calendarType": "OBSERVANCE"
+    },
+    {
+      "name": "Mid-Autumn Festival",
+      "date": "2027-09-15",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "September Equinox",
+      "date": "2027-09-23",
+      "calendarType": "SEASON"
+    },
+    {
+      "name": "National Day",
+      "date": "2027-10-01",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "National Day Holiday",
+      "date": "2027-10-02",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "National Day Holiday",
+      "date": "2027-10-03",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "National Day Holiday",
+      "date": "2027-10-04",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "National Day Holiday",
+      "date": "2027-10-05",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "National Day Golden Week holiday",
+      "date": "2027-10-06",
+      "calendarType": "NATIONAL_HOLIDAY"
+    },
+    {
+      "name": "Double Ninth Festival",
+      "date": "2027-10-08",
+      "calendarType": "OBSERVANCE"
+    },
+    {
+      "name": "Journalists' Day",
+      "date": "2027-11-08",
+      "calendarType": "OBSERVANCE"
+    },
+    {
+      "name": "December Solstice",
+      "date": "2027-12-22",
+      "calendarType": "SEASON"
+    },
+    {
+      "name": "Christmas Day",
+      "date": "2027-12-25",
+      "calendarType": "OBSERVANCE"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../server/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CalendarType {
+  NATIONAL_HOLIDAY
+  OBSERVANCE
+  SEASON
+}
+
+model HolidaySnapshot {
+  id            Int       @id @default(autoincrement())
+  schemaVersion Int       @map("schema_version")
+  countryCode   String    @map("country_code") @db.Char(2)
+  countryName   String    @map("country_name")
+  year          Int
+  source        Json
+  coverage      Json
+  holidays      Holiday[]
+
+  @@unique([countryCode, year])
+  @@map("holiday_snapshots")
+}
+
+model Holiday {
+  id           Int             @id @default(autoincrement())
+  snapshotId   Int             @map("snapshot_id")
+  snapshot     HolidaySnapshot @relation(fields: [snapshotId], references: [id], onDelete: Restrict)
+  name         String
+  date         DateTime        @db.Date
+  calendarType CalendarType    @map("calendar_type")
+
+  @@unique([snapshotId, date, name])
+  @@map("holidays")
+}

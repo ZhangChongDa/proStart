@@ -1,0 +1,33 @@
+[
+  {
+    "name": "wrong year",
+    "path": [
+      "holidays",
+      0,
+      "date"
+    ],
+    "value": "2028-01-01"
+  },
+  {
+    "name": "invalid date",
+    "path": [
+      "holidays",
+      0,
+      "date"
+    ],
+    "value": "2027-02-30"
+  },
+  {
+    "name": "invalid type",
+    "path": [
+      "holidays",
+      0,
+      "calendarType"
+    ],
+    "value": "BANK_HOLIDAY"
+  },
+  {
+    "name": "duplicate row",
+    "duplicateFirst": true
+  }
+]
