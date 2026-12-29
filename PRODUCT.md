@@ -41,7 +41,7 @@ Follow the repository's `DESIGN.md` and existing Nuxt, Tailwind, and shadcn-vue 
 - Confirmed product scope: `docs/prd/changes/CR-001_vscode-ai-feedback-dashboard.md`.
 - Community search handoff contract: `docs/specs/vscode-ai-feedback-search-brief.md` and `docs/specs/vscode-ai-feedback-data-handoff.md`.
 - OpenRouter model guide: user-provided attachment for `openai/gpt-6.1-sol`.
-- No final CLI-collected feedback batch is present yet; do not fabricate one.
+- The current source of truth is `vscode-ai-feedback-batch.json`, containing 15 GitHub records from the supplied CLI handoff; Stack Overflow is marked `not_run`.
 
 ## Product Principles
 
