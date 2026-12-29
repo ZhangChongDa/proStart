@@ -526,7 +526,7 @@ onMounted(() => {
   search.value = params.get('q') ?? ''
   featureFilter.value = params.get('feature') ?? 'all'
   sentimentFilter.value = params.get('sentiment') ?? 'all'
-  if (batch.value) analyze()
+  if (batch.value && batch.value.analysis_run?.status !== 'complete') analyze()
 })
 watch([search, featureFilter, sentimentFilter], () => {
   if (!import.meta.client) return

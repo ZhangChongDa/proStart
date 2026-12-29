@@ -3,14 +3,14 @@
 - **对应技术规约**：`docs/specs/vscode-ai-feedback-dashboard_TECH_SPEC.md`
 - **UI 设计基准**：`DESIGN.md`；Surface Mode `Operate`
 - **整体工程状态**：IN_PROGRESS
-- **当前唯一卡点 / 下一步**：完成 STEP-03 页面验证
+- **当前唯一卡点 / 下一步**：无，Demo 已完成本地验证
 
 | Step ID | 步骤内容摘要 | 状态 | 实际修改文件 | 实跑验证命令与结果 | Git Commit |
 | --- | --- | --- | --- | --- | --- |
 | STEP-01 | 产品与数据契约、批次 schema、测试夹具 | DONE | `PRODUCT.md`, `docs/specs/*`, `shared/vscode-ai-feedback.ts`, `tests/fixtures/vscode-ai-feedback/*`, user batch | contract 5/5; typecheck 0; diff check 0 | 5701b5f |
 | STEP-02 | OpenRouter 分析服务和本地 JSON 持久化 | DONE | `server/utils/vscode-ai-feedback.ts`, `server/api/feedback*`, service tests, batch JSON | contract + service 10/10; real model 15/15; typecheck 0 | ea278cc + cache fix |
 | STEP-03 | Dashboard 页面与交互 | DONE | app/pages/index.vue, app/app.vue, technical spec | typecheck 0; browser filters/detail/F5 verified | staged UI commit |
-| STEP-04 | 响应式、模型 smoke、构建与盲审 | TODO | docs/progress only | - | - |
+| STEP-04 | 响应式、模型 smoke、构建与盲审 | DONE | app/pages/index.vue, docs/progress only | build 0; production smoke reused=true; bundle secret scan 0; 375/1440 overflow 0 | final UI commit |
 
 ## 需求与数据边界
 
@@ -53,3 +53,10 @@
 - **证据与 Commit**：`yarn typecheck` exit 0；反馈测试 10/10；Playwright 实测 neutral 4 条、Agent 3 条、无匹配 0 条、清除后 15 条；F5 保持 neutral 筛选；详情具名、原文链接可读、Escape 关闭并恢复触发按钮焦点；`git diff --check` exit 0。
 - **模拟边界与仍缺什么**：页面只用根目录真实批次，不注入模拟记录。当前批次 11 负向、4 中性。低置信度待复核属于模型标注提示，没有实现人工修改分类的后台。
 - **唯一下一步**：STEP-04 完成生产构建、375/1440 深浅色截图和密钥泄漏检查后交付本地地址。
+
+### STEP-04 证据
+
+- **完成 Step & 用户新增能做什么**：完成生产构建与本地 Node 预览；首屏已有完整分析结果时跳过 POST，避免刷新产生多余请求；详情弹窗有明确 accessible name，Escape 关闭并恢复触发焦点。
+- **证据与 Commit**：`yarn build` exit 0；生产预览 `GET /` 200，`POST /api/feedback/analyze` 返回 `reused=true`、15 records；客户端 18 个文件密钥扫描 `secretMatches=0`；Playwright 验证 375px `scrollWidth=375` 且溢出 0，1440px 通过，英文 `html[lang]=en`；Impeccable detector 仅报告 Geist 字体 warning（P3 风格提示，符合仓库已有字体基线）。
+- **模拟边界与仍缺什么**：生产预览仍依赖本地根目录 JSON 和本机环境变量，不是部署验证；社区样本仍为 GitHub 15 条，Stack Overflow 明确未采集。
+- **唯一下一步**：交付本地运行地址 `http://127.0.0.1:3001/`。
