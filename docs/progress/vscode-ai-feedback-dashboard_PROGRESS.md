@@ -3,12 +3,12 @@
 - **对应技术规约**：`docs/specs/vscode-ai-feedback-dashboard_TECH_SPEC.md`
 - **UI 设计基准**：`DESIGN.md`；Surface Mode `Operate`
 - **整体工程状态**：IN_PROGRESS
-- **当前唯一卡点 / 下一步**：执行 STEP-01 数据契约与夹具校验
+- **当前唯一卡点 / 下一步**：完成 STEP-03 页面验证
 
 | Step ID | 步骤内容摘要 | 状态 | 实际修改文件 | 实跑验证命令与结果 | Git Commit |
 | --- | --- | --- | --- | --- | --- |
-| STEP-01 | 产品与数据契约、批次 schema、测试夹具 | DONE | `PRODUCT.md`, `docs/specs/*`, `shared/vscode-ai-feedback.ts`, `tests/fixtures/vscode-ai-feedback/*`, user batch | contract 5/5; typecheck 0; diff check 0 | pending |
-| STEP-02 | OpenRouter 分析服务和本地 JSON 持久化 | DONE | `server/utils/vscode-ai-feedback.ts`, `server/api/feedback*`, service tests, batch JSON | contract + service 9/9; real model 15/15; typecheck 0 | pending |
+| STEP-01 | 产品与数据契约、批次 schema、测试夹具 | DONE | `PRODUCT.md`, `docs/specs/*`, `shared/vscode-ai-feedback.ts`, `tests/fixtures/vscode-ai-feedback/*`, user batch | contract 5/5; typecheck 0; diff check 0 | 5701b5f |
+| STEP-02 | OpenRouter 分析服务和本地 JSON 持久化 | DONE | `server/utils/vscode-ai-feedback.ts`, `server/api/feedback*`, service tests, batch JSON | contract + service 10/10; real model 15/15; typecheck 0 | ea278cc + cache fix |
 | STEP-03 | Dashboard 页面与交互 | TODO | app/pages/index.vue, app/app.vue | - | - |
 | STEP-04 | 响应式、模型 smoke、构建与盲审 | TODO | docs/progress only | - | - |
 
@@ -39,3 +39,10 @@
 - **证据与 Commit**：`node --import tsx --test tests/vscode-ai-feedback-contract.test.ts tests/vscode-ai-feedback-service.test.ts` 9/9；`yarn typecheck` exit 0；实际 OpenRouter `openai/gpt-6.1-sol` 对 15 条记录成功，分析已写回 JSON；`git diff --check` exit 0。Step commit 待提交。
 - **模拟边界与仍缺什么**：负向 provider/parser 路径用静态测试夹具；真实模型成功链路已运行。数据仅 GitHub，Stack Overflow 未采集；当前 sample 不能用于推断全体用户。
 - **唯一下一步**：STEP-03 页面接线、筛选/详情和响应状态。
+
+### STEP-02 缓存负向回归
+
+- **完成 Step & 用户新增能做什么**：相同记录 ID 的原文修改后不会错误复用旧分类。已证实因果：只检查 ID → 同 ID 新内容命中缓存 → 旧情绪被复用；最小修复为计算排序后模型输入的 SHA-256 摘要，缓存匹配摘要。
+- **证据与 Commit**：回归测试 `changed evidence for the same record id invalidates the model cache` 在旧逻辑 RED（reused true），修复后 contract + service 10/10 GREEN；`yarn typecheck` exit 0；`git diff --check` exit 0。真实批次仅迁移摘要，未重新付费调用模型。
+- **模拟边界与仍缺什么**：修改原文的负向样本由 `tests/fixtures/vscode-ai-feedback/valid-batch.json` 派生在临时目录执行；锁仅支持单进程本地演示。模型内部推理未观测，不将其作为已证实根因。
+- **唯一下一步**：STEP-03 Dashboard 完成筛选、详情和响应式验证。

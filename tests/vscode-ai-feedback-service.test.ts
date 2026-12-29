@@ -61,6 +61,24 @@ test('first analysis persists only classifications and the second call reuses sa
   })
 })
 
+test('changed evidence for the same record id invalidates the model cache', async () => {
+  await withTempBatch(async (path) => {
+    let requests = 0
+    const fetcher: typeof fetch = async (...args) => {
+      requests += 1
+      return responseFor(await fixtureText('valid-analysis.json'))(...args)
+    }
+    await ensureFeedbackAnalyzed({ path, apiKey: 'fixture-key', fetcher })
+    const updated = JSON.parse(await readFile(path, 'utf8'))
+    updated.records[0].excerpt = 'The original excerpt has materially changed.'
+    await writeFile(path, JSON.stringify(updated), 'utf8')
+
+    const second = await ensureFeedbackAnalyzed({ path, apiKey: 'fixture-key', fetcher })
+    assert.equal(second.reused, false)
+    assert.equal(requests, 2)
+  })
+})
+
 test('malformed model output leaves the original batch unchanged', async () => {
   await withTempBatch(async (path) => {
     const before = await readFile(path, 'utf8')

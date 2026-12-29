@@ -52,7 +52,7 @@ export const analysisResponseSchema = z.object({
 ```
 
 - Model response must contain exactly one analysis per input record, same unique `record_id` set; reject duplicate, unknown, and missing IDs.
-- Persist at batch root: `analysis_run: { status: 'complete' | 'failed', model: string, analyzed_at: ISO8601 | null, error_code: string | null }`.
+- Persist at batch root: `analysis_run: { status: 'complete' | 'failed', model: string, analyzed_at: ISO8601 | null, error_code: string | null, input_digest: string, record_ids: string[] }`.
 - Persist on each record: `sentiment`, `emotion`, `barrier_severity`, `sentiment_evidence`, `summary_zh`, `confidence`, `analysis_status: 'complete' | 'needs_review'`.
 - `feature`, `feedback_type`, `source`, external IDs, URLs, evidence excerpt, dates, environment, and collection notes are immutable under analysis.
 - Model classifications with `confidence='low'` become `analysis_status='needs_review'`. Other valid classifications become `complete`.
@@ -66,7 +66,7 @@ Returns the verified batch. `Cache-Control: no-store`. Validates schema version,
 
 ### `POST /api/feedback/analyze`
 
-No request body. The server reads the batch and returns saved output without charging if `analysis_run.status === 'complete'` and record IDs have not changed. Otherwise it sends only `record_id`, `feature`, `feedback_type`, `title`, `excerpt`, `summary_zh`, `environment` to OpenRouter. Do not send URL, author identity, token, or unrelated metadata to the model.
+No request body. The server reads the batch and returns saved output without charging if `analysis_run.status === 'complete'` and the SHA-256 digest of the sorted model input records (`record_id`, `feature`, `feedback_type`, `title`, `excerpt`, `summary_zh`, `environment`) matches `analysis_run.input_digest`. Otherwise it sends only `record_id`, `feature`, `feedback_type`, `title`, `excerpt`, `summary_zh`, `environment` to OpenRouter. Do not send URL, author identity, token, or unrelated metadata to the model.
 
 Request:
 

@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import {
@@ -46,12 +46,26 @@ export async function readFeedbackBatch(path = batchPath()): Promise<FeedbackBat
   return parsed.data
 }
 
+function analysisInput(record: FeedbackRecord) {
+  return {
+    record_id: record.record_id,
+    feature: record.feature,
+    feedback_type: record.feedback_type,
+    title: record.title,
+    excerpt: record.excerpt,
+    summary_zh: record.summary_zh,
+    environment: record.environment,
+  }
+}
+
+export function feedbackBatchFingerprint(records: FeedbackRecord[]): string {
+  const canonicalRecords = [...records].sort((a, b) => a.record_id.localeCompare(b.record_id)).map(analysisInput)
+  return createHash('sha256').update(JSON.stringify(canonicalRecords)).digest('hex')
+}
+
 function isCached(batch: FeedbackBatch): boolean {
-  if (batch.analysis_run?.status !== 'complete') return false
-  const analyzedIds = batch.analysis_run.record_ids
-  if (!Array.isArray(analyzedIds)) return false
-  const currentIds = batch.records.map(record => record.record_id).sort()
-  return currentIds.length === analyzedIds.length && currentIds.every((id, index) => id === [...analyzedIds].sort()[index])
+  return batch.analysis_run?.status === 'complete'
+    && batch.analysis_run.input_digest === feedbackBatchFingerprint(batch.records)
 }
 
 function extractJson(content: string): string {
@@ -80,7 +94,7 @@ export function parseOpenRouterAnalysis(content: string, records: FeedbackRecord
 export function mergeAnalysis(batch: FeedbackBatch, analyses: RecordAnalysis[], analyzedAt: string): FeedbackBatch {
   assertAnalysisMatchesRecords(analyses, batch.records)
   const byId = new Map(analyses.map(analysis => [analysis.record_id, analysis]))
-  const records = batch.records.map((record) => {
+  const records: FeedbackRecord[] = batch.records.map((record) => {
     const analysis = byId.get(record.record_id)
     if (!analysis) throw new OpenRouterError('INVALID_MODEL_OUTPUT')
     return {
@@ -104,6 +118,7 @@ export function mergeAnalysis(batch: FeedbackBatch, analyses: RecordAnalysis[], 
       analyzed_at: analyzedAt,
       error_code: null,
       record_ids: records.map(record => record.record_id).sort(),
+      input_digest: feedbackBatchFingerprint(records),
     },
   } as FeedbackBatch
 }
@@ -125,15 +140,7 @@ async function requestAnalysis(
   fetcher: typeof fetch,
   timeoutMs: number,
 ): Promise<AnalysisResponse> {
-  const requestRecords = records.map(record => ({
-    record_id: record.record_id,
-    feature: record.feature,
-    feedback_type: record.feedback_type,
-    title: record.title,
-    excerpt: record.excerpt,
-    summary_zh: record.summary_zh,
-    environment: record.environment,
-  }))
+  const requestRecords = records.map(analysisInput)
   let response: Response
   try {
     response = await fetcher('https://openrouter.ai/api/v1/chat/completions', {
