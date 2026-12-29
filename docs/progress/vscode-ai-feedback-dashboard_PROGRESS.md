@@ -1,0 +1,34 @@
+# 施工进度与证据账本：VS Code AI 社群反馈 Dashboard
+
+- **对应技术规约**：`docs/specs/vscode-ai-feedback-dashboard_TECH_SPEC.md`
+- **UI 设计基准**：`DESIGN.md`；Surface Mode `Operate`
+- **整体工程状态**：IN_PROGRESS
+- **当前唯一卡点 / 下一步**：执行 STEP-01 数据契约与夹具校验
+
+| Step ID | 步骤内容摘要 | 状态 | 实际修改文件 | 实跑验证命令与结果 | Git Commit |
+| --- | --- | --- | --- | --- | --- |
+| STEP-01 | 产品与数据契约、批次 schema、测试夹具 | DONE | `PRODUCT.md`, `docs/specs/*`, `shared/vscode-ai-feedback.ts`, `tests/fixtures/vscode-ai-feedback/*`, user batch | contract 5/5; typecheck 0; diff check 0 | pending |
+| STEP-02 | OpenRouter 分析服务和本地 JSON 持久化 | TODO | shared/server/tests | - | - |
+| STEP-03 | Dashboard 页面与交互 | TODO | app/pages/index.vue, app/app.vue | - | - |
+| STEP-04 | 响应式、模型 smoke、构建与盲审 | TODO | docs/progress only | - | - |
+
+## 需求与数据边界
+
+- 终端用户 Survey 不在范围内。社区结果由搜索 Agent 用 CLI 产生；Dashboard 不直接调用 GitHub/Stack Overflow API。
+- 数据源为用户提供的 `vscode-ai-feedback-batch.json`：GitHub 15 条，Stack Overflow 本次未采集。
+- 用户授权首屏自动调用 OpenRouter `openai/gpt-6.1-sol` 分类缺失结果，并写回批次本地 JSON；私钥只留在服务端环境变量 `OPENROUTER_API_KEY`。
+- 社群样本不能推断全体用户使用率、任务成功率或满意度。
+
+## 检查点记录
+
+- **完成 Step & 用户新增能做什么**：完成产品事实 `PRODUCT.md` 和新 OpenRouter / 本地批次技术契约；用户提供了 15 条真实 GitHub CLI 反馈。当前尚未接入 API 或 UI。
+- **证据与 Commit**：OpenRouter guide 已读取；`OPENROUTER_API_KEY` 配置存在（未读取/输出值）；12 条早期 CLI candidates 已被用户提供的 15 条批次替代；待执行 STEP-01 验证。
+- **模拟边界与仍缺什么**：来源事实为用户提供的 GitHub CLI 结果；Stack Overflow 未采集；无真实模型分类结果前不得声称完成 AI 分析。
+- **唯一下一步**：实现 OpenRouter 分析服务与本地 JSON 原子持久化。
+
+### STEP-01 证据
+
+- **完成 Step & 用户新增能做什么**：批次数据与 GPT 分类响应均有明确 schema，15 条用户批次通过校验；畸形标签、重复/缺失 ID 和无效输入都有拦截测试。
+- **证据与 Commit**：`node --import tsx --test tests/vscode-ai-feedback-contract.test.ts` 5/5；`yarn typecheck` exit 0；`git diff --check` exit 0。Step commit 待提交。
+- **模拟边界与仍缺什么**：夹具只含合成分类响应；用户真实批次保留在根目录，尚未写入模型结果。Stack Overflow 状态保持 `not_run`。
+- **唯一下一步**：STEP-02 OpenRouter 服务和原子写入。

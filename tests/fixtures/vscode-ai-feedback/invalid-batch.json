@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "invalid",
+  "generated_at": "2026-12-29T00:00:00Z",
+  "window_start": "2026-11-29",
+  "window_end": "2026-12-29",
+  "collection_limit_per_source": 15,
+  "sources": [],
+  "records": [
+    {
+      "record_id": "github:1",
+      "source": "github",
+      "external_id": "1",
+      "url": "not-a-url",
+      "title": "invalid row"
+    }
+  ]
+}

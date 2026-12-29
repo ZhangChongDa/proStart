@@ -1,0 +1,22 @@
+{
+  "analyses": [
+    {
+      "record_id": "github:example-1",
+      "sentiment": "negative",
+      "emotion": "frustration",
+      "barrier_severity": "blocking",
+      "evidence": "The user says they cannot continue the task.",
+      "summary_zh": "用户报告当前问题阻止任务继续。",
+      "confidence": "high"
+    },
+    {
+      "record_id": "github:example-2",
+      "sentiment": "neutral",
+      "emotion": "none",
+      "barrier_severity": "unknown",
+      "evidence": "The post only asks how to configure the feature.",
+      "summary_zh": "用户询问如何配置功能，没有表达态度。",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "analyses": [
+    {
+      "record_id": "github:example-1",
+      "sentiment": "very-bad",
+      "emotion": "frustration",
+      "barrier_severity": "blocking",
+      "evidence": "no",
+      "summary_zh": "bad",
+      "confidence": "certain"
+    },
+    {
+      "record_id": "github:example-1",
+      "sentiment": "negative",
+      "emotion": "none",
+      "barrier_severity": "unknown",
+      "evidence": "duplicate id",
+      "summary_zh": "重复编号。",
+      "confidence": "high"
+    }
+  ]
+}
