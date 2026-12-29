@@ -3,7 +3,7 @@
 - **对应技术规约**：`docs/specs/vscode-ai-feedback-dashboard_TECH_SPEC.md`
 - **UI 设计基准**：`DESIGN.md`；Surface Mode `Operate`
 - **整体工程状态**：IN_PROGRESS
-- **当前唯一卡点 / 下一步**：无，Demo 已完成本地验证
+- **当前唯一卡点 / 下一步**：无，Vercel 文件布局兼容修复已验证，等待推送
 
 | Step ID | 步骤内容摘要 | 状态 | 实际修改文件 | 实跑验证命令与结果 | Git Commit |
 | --- | --- | --- | --- | --- | --- |
@@ -60,3 +60,10 @@
 - **证据与 Commit**：`yarn build` exit 0；生产预览 `GET /` 200，`POST /api/feedback/analyze` 返回 `reused=true`、15 records；客户端 18 个文件密钥扫描 `secretMatches=0`；Playwright 验证 375px `scrollWidth=375` 且溢出 0，1440px 通过，英文 `html[lang]=en`；Impeccable detector 仅报告 Geist 字体 warning（P3 风格提示，符合仓库已有字体基线）。
 - **模拟边界与仍缺什么**：生产预览仍依赖本地根目录 JSON 和本机环境变量，不是部署验证；社区样本仍为 GitHub 15 条，Stack Overflow 明确未采集。
 - **唯一下一步**：交付本地运行地址 `http://127.0.0.1:3001/`。
+
+### Vercel 资源读取修复
+
+- **完成 Step & 用户新增能做什么**：修复部署后“反馈数据不可用”。根因（PROVEN）：服务端只通过 `process.cwd()/vscode-ai-feedback-batch.json` 动态读取文件，Vercel 函数运行目录不保证包含该文件。现在保留本地文件优先，并将已校验批次静态 import 进服务端作为构建资源 fallback。
+- **证据与 Commit**：`yarn typecheck` exit 0；反馈服务测试 10/10；`yarn build` exit 0；在 `/tmp`（无项目根 JSON）启动生产构建后，`GET /api/feedback` 返回 15 records、analysis complete、model `openai/gpt-6.1-sol`；首页返回 200。
+- **模拟边界与仍缺什么**：Vercel fallback 读取验证完成，但未直接操作用户的 Vercel 项目；Vercel 仍需配置 `OPENROUTER_API_KEY`，当前已分析批次可无密钥读取。服务端文件写入在 Vercel 为非持久化能力，完整已分析批次因此以构建资源为展示来源。
+- **唯一下一步**：提交并推送 Vercel 兼容修复。

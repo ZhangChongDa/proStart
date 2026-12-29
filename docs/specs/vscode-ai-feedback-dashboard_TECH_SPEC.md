@@ -66,7 +66,7 @@ Returns the verified batch. `Cache-Control: no-store`. Validates schema version,
 
 ### `POST /api/feedback/analyze`
 
-No request body. The server reads the batch and returns saved output without charging if `analysis_run.status === 'complete'` and the SHA-256 digest of the sorted model input records (`record_id`, `feature`, `feedback_type`, `title`, `excerpt`, `summary_zh`, `environment`) matches `analysis_run.input_digest`. Otherwise it sends only `record_id`, `feature`, `feedback_type`, `title`, `excerpt`, `summary_zh`, `environment` to OpenRouter. Do not send URL, author identity, token, or unrelated metadata to the model.
+No request body. The server reads the local batch when present, otherwise uses the statically bundled verified batch, and returns saved output without charging if `analysis_run.status === 'complete'` and the SHA-256 digest of the sorted model input records (`record_id`, `feature`, `feedback_type`, `title`, `excerpt`, `summary_zh`, `environment`) matches `analysis_run.input_digest`. Otherwise it sends only `record_id`, `feature`, `feedback_type`, `title`, `excerpt`, `summary_zh`, `environment` to OpenRouter. Do not send URL, author identity, token, or unrelated metadata to the model.
 
 Request:
 

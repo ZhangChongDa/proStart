@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import bundledBatch from '../../vscode-ai-feedback-batch.json'
 import {
   analysisResponseSchema,
   assertAnalysisMatchesRecords,
@@ -29,17 +30,24 @@ export class OpenRouterError extends Error {
 }
 
 export async function readFeedbackBatch(path = batchPath()): Promise<FeedbackBatch> {
-  let text: string
+  let value: unknown
+  let text: string | undefined
   try {
     text = await readFile(path, 'utf8')
   } catch {
-    throw new FeedbackDataError('FEEDBACK_BATCH_MISSING')
+    // Vercel bundles imported assets but does not guarantee that a dynamically
+    // resolved project-root file is present beside the server function.
+    // Keep local-file precedence, then use the verified batch embedded at build time.
+    if (path !== batchPath()) value = undefined
+    else value = bundledBatch
+    if (value === undefined) throw new FeedbackDataError('FEEDBACK_BATCH_MISSING')
   }
-  let value: unknown
-  try {
-    value = JSON.parse(text)
-  } catch {
-    throw new FeedbackDataError('INVALID_BATCH_JSON')
+  if (text !== undefined) {
+    try {
+      value = JSON.parse(text)
+    } catch {
+      throw new FeedbackDataError('INVALID_BATCH_JSON')
+    }
   }
   const parsed = feedbackBatchSchema.safeParse(value)
   if (!parsed.success) throw new FeedbackDataError('INVALID_BATCH')
