@@ -62,13 +62,13 @@
       "feature": "review_undo",
       "feedback_type": "bug_or_regression",
       "sentiment": "negative",
-      "emotions": [
-        "concern"
-      ],
-      "sentiment_evidence": "With the Copilot harness, edits are written to disk and appear in git diff, but do not always appear in Chat’s Changes view.",
-      "sentiment_confidence": "high",
-      "barrier_severity": "blocking",
+      "emotion": "none",
+      "emotions": [],
+      "sentiment_evidence": "Reports that edits exist in the working tree but Changes shows them unreliably or only partially.",
+      "barrier_severity": "friction",
       "excerpt": "The edit is present in the working tree, but Chat’s Changes view does not show it reliably or sometimes only partially.",
+      "summary_zh": "对变更视图显示不可靠持负面态度；审阅受影响，但未表达明确情绪。",
+      "confidence": "medium",
       "environment": {
         "vscode_version": "1.151.1",
         "operating_system": "Windows 11 Home build 26300",
@@ -77,14 +77,13 @@
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-12-26",
-      "emotion": "concern",
       "evidence_excerpt": "The edit is present in the working tree, but Chat’s Changes view does not show it reliably or sometimes only partially.",
-      "summary_zh": "用户发现文件已被修改并出现在 git diff，但 Chat Changes 视图不可靠地显示或只显示部分变更，增加审阅风险。",
       "environment_text": "vscode_version: 1.151.1; operating_system: Windows 11 Home build 26300; model: GPT-6 Luna; extension_or_language: Copilot harness",
       "classification_reason": "原帖明确比较预期与实际的 Changes/Keep/Undo 行为，属于 Review/Undo 回归并阻碍安全复核。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:354682",
@@ -98,13 +97,15 @@
       "feature": "cross_feature",
       "feedback_type": "bug_or_regression",
       "sentiment": "negative",
+      "emotion": "concern",
       "emotions": [
         "concern"
       ],
-      "sentiment_evidence": "VS Code Copilot Agent sessions on one Windows user can retrieve chat content from other workspaces and, in one tested path, from another GitHub Copilot account.",
-      "sentiment_confidence": "high",
-      "barrier_severity": "blocking",
+      "sentiment_evidence": "Reports that workspace and GitHub-account selection did not provide an isolation boundary for chat access.",
+      "barrier_severity": "unknown",
       "excerpt": "Workspace and GitHub-account selection did not act as an isolation boundary.",
+      "summary_zh": "对聊天内容跨工作区和账户可被访问表示安全担忧，是否阻断使用不明。",
+      "confidence": "medium",
       "environment": {
         "vscode_version": "1.151.0 and 1.151.1",
         "operating_system": "Windows 10 Pro 22H2",
@@ -113,14 +114,13 @@
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-12-23",
-      "emotion": "concern",
       "evidence_excerpt": "Workspace and GitHub-account selection did not act as an isolation boundary.",
-      "summary_zh": "用户演示 Agent 会话可检索其他工作区及另一 Copilot 账户的聊天内容，工作区/账户选择未形成隔离边界。",
       "environment_text": "vscode_version: 1.151.0 and 1.151.1; operating_system: Windows 10 Pro 22H2; model: Claude Opus 5.5; qwen3:4b; GPT-6.2 Sol; extension_or_language: Copilot Chat 0.79.0; agent mode",
       "classification_reason": "正文同时涉及 Agent 会话检索和工作区/账户上下文边界，且作者给出复现步骤与环境，归为跨功能高风险阻断。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:354656",
@@ -134,28 +134,28 @@
       "feature": "chat_ask",
       "feedback_type": "bug_or_regression",
       "sentiment": "negative",
+      "emotion": "disappointment",
       "emotions": [
-        "frustration",
         "disappointment"
       ],
-      "sentiment_evidence": "I asked ... and all I got back after 3 minutes of work is “The model returned no content because the response was blocked by content filtering”.",
-      "sentiment_confidence": "high",
+      "sentiment_evidence": "Says a simple question received only a content-filter response after a three-minute wait.",
       "barrier_severity": "blocking",
       "excerpt": "I asked “Visual Studio Code took a very long time to open this document. Why is that?” and all I got back after 3 minutes ...",
+      "summary_zh": "对长时间等待后普通问题仍未获回答感到失望，该次问答被阻断。",
+      "confidence": "high",
       "environment": {
         "vscode_version": "1.151.1",
         "operating_system": "Windows_NT x64 10.0.26300"
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-12-23",
-      "emotion": "frustration",
       "evidence_excerpt": "I asked “Visual Studio Code took a very long time to open this document. Why is that?” and all I got back after 3 minutes ...",
-      "summary_zh": "用户等待三分钟后，对一个普通 VS Code 性能问题只得到内容过滤拦截提示，未获得答案。",
       "environment_text": "vscode_version: 1.151.1; operating_system: Windows_NT x64 10.0.26300",
       "classification_reason": "正文同时给出明确等待时长、问题内容和空响应结果，属于 Chat/Ask 的阻断性负向体验。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:354654",
@@ -169,29 +169,30 @@
       "feature": "chat_ask",
       "feedback_type": "bug_or_regression",
       "sentiment": "negative",
+      "emotion": "frustration",
       "emotions": [
         "frustration"
       ],
-      "sentiment_evidence": "Unusable github copilot, it thinks for a long time then ... stops mid session and requires clicking try again ... very disruptive.",
-      "sentiment_confidence": "high",
-      "barrier_severity": "blocking",
+      "sentiment_evidence": "Calls Copilot “Unusable” and retries “very disruptive,” noting extra token consumption.",
+      "barrier_severity": "workaround",
       "excerpt": "Unusable github copilot, it thinks for a long time then give this, sometimes it works but stops mid session and requires clicking try again which consumes more token and very disruptive",
+      "summary_zh": "明显不满等待和会话中断；可通过重试继续，但会额外消耗 token 并打断工作。",
+      "confidence": "high",
       "environment": {
         "vscode_version": "1.151.1",
         "operating_system": "Windows_NT x64 10.0.26100"
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-12-23",
-      "emotion": "frustration",
       "evidence_excerpt": "Unusable github copilot, it thinks for a long time then give this, sometimes it works but stops mid session and requires clicking try again which consumes more token and very disruptive",
-      "summary_zh": "用户报告 Copilot 等待很久后可能在会话中途停止，需要点击 Try again，额外消耗 token 并打断工作。",
       "environment_text": "vscode_version: 1.151.1; operating_system: Windows_NT x64 10.0.26100",
       "classification_reason": "正文直接描述 Chat 响应慢、会话中断和重试成本，属于 Chat/Ask 的阻断性负向体验。",
-      "confidence": "high",
       "duplicate_or_related": [
         "github:352708"
-      ]
+      ],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:354602",
@@ -205,27 +206,28 @@
       "feature": "customization_mcp",
       "feedback_type": "bug_or_regression",
       "sentiment": "negative",
+      "emotion": "frustration",
       "emotions": [
         "frustration"
       ],
-      "sentiment_evidence": "When user added a wrong http mcp server from this panel, GitHub Copilot keep failing ... I cannot remove it.",
-      "sentiment_confidence": "high",
+      "sentiment_evidence": "Says Copilot keeps failing after adding an incorrect MCP server and “The worse thing is that I cannot remove it.”",
       "barrier_severity": "blocking",
       "excerpt": "When user added a wrong http mcp server from this pannel, GitHub Copilot keep failing because of that! The worse thing is that I cannot remove it.",
+      "summary_zh": "对错误 MCP 配置导致持续失败且无法移除感到挫败，未提供可行恢复方式。",
+      "confidence": "high",
       "environment": {
         "vscode_version": "1.151.1",
         "operating_system": "Windows_NT x64 10.0.26200"
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-12-23",
-      "emotion": "frustration",
       "evidence_excerpt": "When user added a wrong http mcp server from this pannel, GitHub Copilot keep failing because of that! The worse thing is that I cannot remove it.",
-      "summary_zh": "用户添加错误 HTTP MCP 服务器后，Copilot 和其他 MCP 服务持续失败，且找不到移除入口。",
       "environment_text": "vscode_version: 1.151.1; operating_system: Windows_NT x64 10.0.26200",
       "classification_reason": "正文明确把故障触发点、持续影响和无法清理的交互障碍归因于 MCP 配置页面。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:351618",
@@ -239,14 +241,15 @@
       "feature": "review_undo",
       "feedback_type": "bug_or_regression",
       "sentiment": "negative",
+      "emotion": "concern",
       "emotions": [
-        "concern",
-        "disappointment"
+        "concern"
       ],
-      "sentiment_evidence": "The selected model randomly reverts ... and the model edits files ... without presenting a diff view or asking for confirmation.",
-      "sentiment_confidence": "high",
-      "barrier_severity": "blocking",
+      "sentiment_evidence": "Reports silent model fallback and large code changes accepted without a review screen.",
+      "barrier_severity": "friction",
       "excerpt": "The active model silently drops back to Haiku. Large blocks of code are written/accepted automatically without a review screen.",
+      "summary_zh": "对模型静默切换及代码绕过审阅自动接受表示担忧，主要涉及可控性和审阅保障。",
+      "confidence": "medium",
       "environment": {
         "vscode_version": "1.148.0",
         "operating_system": "macOS 27.2; arm64",
@@ -254,14 +257,13 @@
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-12-02",
-      "emotion": "concern",
       "evidence_excerpt": "The active model silently drops back to Haiku. Large blocks of code are written/accepted automatically without a review screen.",
-      "summary_zh": "用户报告模型会无操作切回 Haiku，并且文件改动有时直接落盘而没有 Diff 预览或确认。",
       "environment_text": "vscode_version: 1.148.0; operating_system: macOS 27.2; arm64; model: Claude Opus 5.5; Haiku",
       "classification_reason": "正文把模型选择稳定性和 Review/Undo 安全控制列为两项严重回归，明确表达担忧并认为影响代码安全。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:351577",
@@ -274,14 +276,14 @@
       "product": "vscode_ai",
       "feature": "plan",
       "feedback_type": "bug_or_regression",
-      "sentiment": "negative",
-      "emotions": [
-        "frustration"
-      ],
-      "sentiment_evidence": "After switching to the built-in Agent, the assistant repeatedly declined to edit, saying it was still restricted to planning.",
-      "sentiment_confidence": "high",
+      "sentiment": "neutral",
+      "emotion": "none",
+      "emotions": [],
+      "sentiment_evidence": "Describes switching from Plan to Agent, after which the assistant repeatedly declined to edit because of planning restrictions.",
       "barrier_severity": "blocking",
       "excerpt": "Start a chat in Plan mode ... switch to the built-in Agent ... the assistant repeatedly declined to edit, saying it was still restricted to planning.",
+      "summary_zh": "以事实性描述报告模式切换后仍无法编辑，未明确表达情绪或评价；实现任务受阻。",
+      "confidence": "medium",
       "environment": {
         "vscode_version": "1.148.0",
         "operating_system": "Windows NT x64 10.0.22631",
@@ -289,14 +291,13 @@
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-12-02",
-      "emotion": "frustration",
       "evidence_excerpt": "Start a chat in Plan mode ... switch to the built-in Agent ... the assistant repeatedly declined to edit, saying it was still restricted to planning.",
-      "summary_zh": "用户从 Plan 切换到 Agent 后，助手仍拒绝编辑并继续按规划限制响应，无法执行已批准的实现任务。",
       "environment_text": "vscode_version: 1.148.0; operating_system: Windows NT x64 10.0.22631; extension_or_language: Copilot Chat 0.76.0; custom Responses API endpoint",
       "classification_reason": "原帖给出模式切换步骤、预期与实际行为，属于 Plan/Agent 状态错配造成的阻断。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:351355",
@@ -310,13 +311,13 @@
       "feature": "cross_feature",
       "feedback_type": "bug_or_regression",
       "sentiment": "negative",
-      "emotions": [
-        "frustration"
-      ],
-      "sentiment_evidence": "It has started to run out of memory and crashing after an hour of usage or so when running a copilot session from the embedded terminal.",
-      "sentiment_confidence": "high",
+      "emotion": "none",
+      "emotions": [],
+      "sentiment_evidence": "Reports running out of memory and crashing after about an hour of Copilot-session use.",
       "barrier_severity": "blocking",
       "excerpt": "For the past couple of weeks it has started to run out of memory and crashing after an hour of usage or so when running a copilot session from the embedded terminal.",
+      "summary_zh": "对会话期间反复内存耗尽和崩溃呈负面反馈，持续工作受阻，但未明确表达情绪。",
+      "confidence": "medium",
       "environment": {
         "vscode_version": "1.147.0",
         "operating_system": "Windows_NT x64 10.0.26300",
@@ -324,14 +325,13 @@
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-12-01",
-      "emotion": "frustration",
       "evidence_excerpt": "For the past couple of weeks it has started to run out of memory and crashing after an hour of usage or so when running a copilot session from the embedded terminal.",
-      "summary_zh": "用户报告运行 Copilot 会话约一小时后内存耗尽并崩溃，无法持续工作。",
       "environment_text": "vscode_version: 1.147.0; operating_system: Windows_NT x64 10.0.26300; extension_or_language: embedded terminal",
       "classification_reason": "原帖直接描述持续使用时的崩溃现象和环境，跨越 Copilot 会话与终端工作流。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:351350",
@@ -344,14 +344,14 @@
       "product": "vscode_ai",
       "feature": "agent",
       "feedback_type": "bug_or_regression",
-      "sentiment": "negative",
-      "emotions": [
-        "frustration"
-      ],
-      "sentiment_evidence": "Pressing Stop in Agent mode stops the chat UI, but the provider request runs to completion; every request ran 2–7 minutes later.",
-      "sentiment_confidence": "high",
-      "barrier_severity": "blocking",
+      "sentiment": "neutral",
+      "emotion": "none",
+      "emotions": [],
+      "sentiment_evidence": "Describes Stop ending the chat UI while provider requests continue for another 2–7 minutes and delay later requests.",
+      "barrier_severity": "friction",
       "excerpt": "Pressing Stop in Agent mode stops the chat UI, but the CancellationToken ... is never cancelled ... every request ran to completion 2–7 minutes later.",
+      "summary_zh": "以技术性描述报告停止操作未取消后端请求，未表达明确态度；后续请求受到拖慢。",
+      "confidence": "medium",
       "environment": {
         "vscode_version": "1.149.0-insider",
         "operating_system": "Windows 11 x64",
@@ -360,14 +360,13 @@
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-12-01",
-      "emotion": "frustration",
       "evidence_excerpt": "Pressing Stop in Agent mode stops the chat UI, but the CancellationToken ... is never cancelled ... every request ran to completion 2–7 minutes later.",
-      "summary_zh": "用户点击 Stop 后界面停止但后端仍继续生成 2–7 分钟，并拖慢后续请求。",
       "environment_text": "vscode_version: 1.149.0-insider; operating_system: Windows 11 x64; model: qwen3.8-flash-next-iq3_s via local OpenAI-compatible server; extension_or_language: third-party LanguageModelChatProvider",
       "classification_reason": "正文含三种停止时机、控制实验与耗时，明确说明 Agent 取消控制失效并造成阻断。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:354898",
@@ -380,15 +379,16 @@
       "product": "vscode_ai",
       "feature": "agent",
       "feedback_type": "feature_request",
-      "sentiment": "negative",
+      "sentiment": "neutral",
+      "emotion": "concern",
       "emotions": [
-        "concern",
-        "disappointment"
+        "concern"
       ],
-      "sentiment_evidence": "The local harness had much more fine grained control ... to prevent the copilot harness from using any terminal commands except for running tests.",
-      "sentiment_confidence": "high",
-      "barrier_severity": "workaround",
+      "sentiment_evidence": "Requests control to prohibit terminal commands except tests and notes that the local harness is deprecated.",
+      "barrier_severity": "unknown",
       "excerpt": "I'd like the fine grained control to prevent the copilot harness from using any terminal commands except for running tests ... the local harness is deprecated.",
+      "summary_zh": "提出限制终端权限的安全控制需求，体现担忧，但未明确评价整体体验好坏或说明是否无法继续使用。",
+      "confidence": "medium",
       "environment": {
         "vscode_version": "unknown",
         "operating_system": "unknown",
@@ -396,14 +396,13 @@
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-12-26",
-      "emotion": "concern",
       "evidence_excerpt": "I'd like the fine grained control to prevent the copilot harness from using any terminal commands except for running tests ... the local harness is deprecated.",
-      "summary_zh": "用户希望只允许 Agent 运行测试而禁用其他终端命令，因本地 harness 弃用而失去原有安全控制。",
       "environment_text": "vscode_version: unknown; operating_system: unknown; extension_or_language: Copilot harness; local harness",
       "classification_reason": "这是明确的功能请求；作者表达失望与安全担忧，并给出当前通过自建 MCP 绕行的方案。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:352414",
@@ -417,14 +416,13 @@
       "feature": "cross_feature",
       "feedback_type": "bug_or_regression",
       "sentiment": "negative",
-      "emotions": [
-        "frustration",
-        "confusion"
-      ],
-      "sentiment_evidence": "The workbench displays Sign in to use GitHub Copilot ... Copilot Chat continues to work ... the same dialog reproduces in a fresh SSH window.",
-      "sentiment_confidence": "high",
-      "barrier_severity": "friction",
+      "emotion": "none",
+      "emotions": [],
+      "sentiment_evidence": "Reports repeated sign-in prompts despite authentication; dismissing the dialog allows Chat to keep working.",
+      "barrier_severity": "workaround",
       "excerpt": "Open a new Remote SSH window ... the workbench displays Sign in to use GitHub Copilot ... Dismiss the dialog. Copilot Chat continues to work.",
+      "summary_zh": "对已登录仍反复出现登录提示持负面反馈；关闭弹窗即可继续使用。",
+      "confidence": "medium",
       "environment": {
         "vscode_version": "1.149.0",
         "operating_system": "Windows x64 client; Windows x64 SSH host",
@@ -432,14 +430,13 @@
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-12-07",
-      "emotion": "frustration",
       "evidence_excerpt": "Open a new Remote SSH window ... the workbench displays Sign in to use GitHub Copilot ... Dismiss the dialog. Copilot Chat continues to work.",
-      "summary_zh": "用户已认证且 Chat 可用，但每次 Remote SSH 启动仍被迫看到登录弹窗，关闭后功能又能继续。",
       "environment_text": "vscode_version: 1.149.0; operating_system: Windows x64 client; Windows x64 SSH host; extension_or_language: Remote - SSH 0.128.0; Copilot Chat 0.77.0",
       "classification_reason": "原帖提供远程环境、复现步骤和对照窗口，表明认证提示与实际可用状态不一致并增加干扰。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:351478",
@@ -453,27 +450,28 @@
       "feature": "workspace_context",
       "feedback_type": "feature_request",
       "sentiment": "negative",
+      "emotion": "confusion",
       "emotions": [
         "confusion"
       ],
-      "sentiment_evidence": "The new method of adding files as context is unintuitive ... makes it more difficult to copy-paste prompts across different chat sessions.",
-      "sentiment_confidence": "high",
+      "sentiment_evidence": "Explicitly calls the new file-context method “unintuitive” and proposes a more understandable attachment workflow.",
       "barrier_severity": "friction",
       "excerpt": "The new method of adding files as context is unintuitive. Makes more sense to attach a set of files as the context and use the # operator ...",
+      "summary_zh": "明确认为新的上下文添加方式不直观，带来理解和提示词复用上的摩擦。",
+      "confidence": "high",
       "environment": {
         "vscode_version": "1.148.0",
         "operating_system": "macOS 26; arm64"
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-12-01",
-      "emotion": "confusion",
       "evidence_excerpt": "The new method of adding files as context is unintuitive. Makes more sense to attach a set of files as the context and use the # operator ...",
-      "summary_zh": "用户认为新的文件上下文添加方式不直观，导致提示词难以在不同会话或 peer 会话间复用。",
       "environment_text": "vscode_version: 1.148.0; operating_system: macOS 26; arm64",
       "classification_reason": "作者明确使用 “unintuitive” 并提出可操作替代方案，归入工作区上下文的可理解性摩擦。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:351265",
@@ -486,28 +484,27 @@
       "product": "vscode_ai",
       "feature": "agent",
       "feedback_type": "bug_or_regression",
-      "sentiment": "negative",
-      "emotions": [
-        "frustration"
-      ],
-      "sentiment_evidence": "Creating nested sessions is noticeably delayed and laggy — taking 7–18+ seconds per chat; creations pile up behind each other.",
-      "sentiment_confidence": "high",
+      "sentiment": "neutral",
+      "emotion": "none",
+      "emotions": [],
+      "sentiment_evidence": "Reports measured nested-session creation times of 7–18+ seconds and head-of-line blocking.",
       "barrier_severity": "friction",
       "excerpt": "Creating nested sessions (peer chats) ... taking 7–18+ seconds per chat ... multi-second head-of-line blocking.",
+      "summary_zh": "主要陈述会话创建耗时和排队现象，未表达明确情绪；等待造成使用摩擦。",
+      "confidence": "medium",
       "environment": {
         "vscode_version": "unknown",
         "operating_system": "remote tunnel Agent Host; baseline tunnel RTT 110–125 ms"
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-11-30",
-      "emotion": "frustration",
       "evidence_excerpt": "Creating nested sessions (peer chats) ... taking 7–18+ seconds per chat ... multi-second head-of-line blocking.",
-      "summary_zh": "用户测得创建嵌套 Agent 会话需要 7–18 秒，连续创建会排队阻塞后续聊天。",
       "environment_text": "vscode_version: unknown; operating_system: remote tunnel Agent Host; baseline tunnel RTT 110–125 ms",
       "classification_reason": "原帖提供连续五次创建的延迟表和排队描述，直接对应 Agent 的等待与响应速度体验。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:351153",
@@ -521,28 +518,28 @@
       "feature": "customization_mcp",
       "feedback_type": "discussion",
       "sentiment": "negative",
+      "emotion": "frustration",
       "emotions": [
-        "confusion",
         "frustration"
       ],
-      "sentiment_evidence": "I'm really struggling with UX ... The UI is IMO confusing ... lots of busy wheels ... most of the Start buttons don't work ... no uninstall action.",
-      "sentiment_confidence": "high",
+      "sentiment_evidence": "Says “I'm really struggling,” calls the UI “confusing,” and reports nonworking Start buttons and no uninstall action.",
       "barrier_severity": "friction",
       "excerpt": "I'm really struggling with UX of the MCP server page ... The UI is IMO confusing ... most of the ‘Start’ buttons don’t work ... I can't clean up, there's no uninstall action.",
+      "summary_zh": "明显对 MCP 页面感到困扰和挫败，认为界面难懂且启动、清理等操作不顺畅。",
+      "confidence": "high",
       "environment": {
         "vscode_version": "unknown",
         "operating_system": "unknown"
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-11-30",
-      "emotion": "confusion",
       "evidence_excerpt": "I'm really struggling with UX of the MCP server page ... The UI is IMO confusing ... most of the ‘Start’ buttons don’t work ... I can't clean up, there's no uninstall action.",
-      "summary_zh": "用户认为 MCP 页面加载状态、运行状态、按钮、排序、错误详情和清理入口都难以理解或操作。",
       "environment_text": "vscode_version: unknown; operating_system: unknown",
       "classification_reason": "正文连续列举可观察的界面困惑与额外操作，属于 MCP 可发现性和顺畅度讨论。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     },
     {
       "record_id": "github:351033",
@@ -556,13 +553,13 @@
       "feature": "plan",
       "feedback_type": "bug_or_regression",
       "sentiment": "negative",
-      "emotions": [
-        "confusion"
-      ],
-      "sentiment_evidence": "A plan file in the workspace keeps appearing as an attachment in chat sessions that have nothing to do with it.",
-      "sentiment_confidence": "high",
+      "emotion": "none",
+      "emotions": [],
+      "sentiment_evidence": "Reports a plan file repeatedly attaching to unrelated chats, with the supplied description noting it cannot be removed per session and derails conversations.",
       "barrier_severity": "friction",
       "excerpt": "A plan file in the workspace keeps appearing as an attachment in the chat input of sessions that have nothing to do with it.",
+      "summary_zh": "对计划文件自动附着并干扰无关会话呈负面反馈，未明确表达具体情绪。",
+      "confidence": "medium",
       "environment": {
         "vscode_version": "1.148.0",
         "operating_system": "macOS 26.7.2; arm64",
@@ -570,19 +567,41 @@
       },
       "duplicate_group_id": null,
       "review_status": "reviewed",
+      "sentiment_confidence": "high",
       "published_date": "2026-11-29",
-      "emotion": "confusion",
       "evidence_excerpt": "A plan file in the workspace keeps appearing as an attachment in the chat input of sessions that have nothing to do with it.",
-      "summary_zh": "用户报告 Plan 文件会自动附着到无关会话且无法按会话移除，导致会话被带向错误内容。",
       "environment_text": "vscode_version: 1.148.0; operating_system: macOS 26.7.2; arm64; extension_or_language: Copilot CLI/agent sessions; single-folder workspace",
       "classification_reason": "正文明确说明附件作用域、复现步骤和预期差异，属于 Plan 上下文串扰的负向摩擦。",
-      "confidence": "high",
-      "duplicate_or_related": []
+      "duplicate_or_related": [],
+      "analysis_status": "complete"
     }
   ],
   "collection_notes": {
     "source_scope": "GitHub microsoft/vscode Issues；gh search issues 默认排除 Pull Request，未纳入 Stack Overflow。",
     "positive_search": "6 个正向词查询均未返回符合条件的 GitHub Issue；本批次没有明确正向价值记录。",
     "limitations": "样本是公开发帖记录，不代表全体用户、使用率、缺陷率、任务成功率或满意度；Issues 中还混有工程内部/技术细节，已按本任务的 VS Code AI 体验相关性人工筛选。"
+  },
+  "analysis_run": {
+    "status": "complete",
+    "model": "openai/gpt-6.1-sol",
+    "analyzed_at": "2026-12-29T07:13:05.437Z",
+    "error_code": null,
+    "record_ids": [
+      "github:351033",
+      "github:351153",
+      "github:351265",
+      "github:351350",
+      "github:351355",
+      "github:351478",
+      "github:351577",
+      "github:351618",
+      "github:352414",
+      "github:354602",
+      "github:354654",
+      "github:354656",
+      "github:354682",
+      "github:354898",
+      "github:354927"
+    ]
   }
 }

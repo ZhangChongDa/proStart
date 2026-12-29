@@ -8,7 +8,7 @@
 | Step ID | 步骤内容摘要 | 状态 | 实际修改文件 | 实跑验证命令与结果 | Git Commit |
 | --- | --- | --- | --- | --- | --- |
 | STEP-01 | 产品与数据契约、批次 schema、测试夹具 | DONE | `PRODUCT.md`, `docs/specs/*`, `shared/vscode-ai-feedback.ts`, `tests/fixtures/vscode-ai-feedback/*`, user batch | contract 5/5; typecheck 0; diff check 0 | pending |
-| STEP-02 | OpenRouter 分析服务和本地 JSON 持久化 | TODO | shared/server/tests | - | - |
+| STEP-02 | OpenRouter 分析服务和本地 JSON 持久化 | DONE | `server/utils/vscode-ai-feedback.ts`, `server/api/feedback*`, service tests, batch JSON | contract + service 9/9; real model 15/15; typecheck 0 | pending |
 | STEP-03 | Dashboard 页面与交互 | TODO | app/pages/index.vue, app/app.vue | - | - |
 | STEP-04 | 响应式、模型 smoke、构建与盲审 | TODO | docs/progress only | - | - |
 
@@ -31,4 +31,11 @@
 - **完成 Step & 用户新增能做什么**：批次数据与 GPT 分类响应均有明确 schema，15 条用户批次通过校验；畸形标签、重复/缺失 ID 和无效输入都有拦截测试。
 - **证据与 Commit**：`node --import tsx --test tests/vscode-ai-feedback-contract.test.ts` 5/5；`yarn typecheck` exit 0；`git diff --check` exit 0。Step commit 待提交。
 - **模拟边界与仍缺什么**：夹具只含合成分类响应；用户真实批次保留在根目录，尚未写入模型结果。Stack Overflow 状态保持 `not_run`。
-- **唯一下一步**：STEP-02 OpenRouter 服务和原子写入。
+- **唯一下一步**：实现 Dashboard UI 与真实数据交互。
+
+### STEP-02 证据
+
+- **完成 Step & 用户新增能做什么**：读取/校验批次、OpenRouter 分析、逐条 ID 校验、只更新分类字段并用同目录 temp+rename 原子写盘；缓存完整分析避免刷新重复付费。
+- **证据与 Commit**：`node --import tsx --test tests/vscode-ai-feedback-contract.test.ts tests/vscode-ai-feedback-service.test.ts` 9/9；`yarn typecheck` exit 0；实际 OpenRouter `openai/gpt-6.1-sol` 对 15 条记录成功，分析已写回 JSON；`git diff --check` exit 0。Step commit 待提交。
+- **模拟边界与仍缺什么**：负向 provider/parser 路径用静态测试夹具；真实模型成功链路已运行。数据仅 GitHub，Stack Overflow 未采集；当前 sample 不能用于推断全体用户。
+- **唯一下一步**：STEP-03 页面接线、筛选/详情和响应状态。

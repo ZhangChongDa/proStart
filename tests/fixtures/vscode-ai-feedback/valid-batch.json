@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "fixture-batch",
+  "generated_at": "2026-12-29T00:00:00Z",
+  "window_start": "2026-11-29",
+  "window_end": "2026-12-29",
+  "collection_limit_per_source": 15,
+  "sources": [
+    { "source": "github", "status": "success", "cli_name": "gh", "cli_version": null, "command_template": "fixture", "query_summary": "fixture", "window_start": "2026-11-29", "window_end": "2026-12-29", "started_at": "2026-12-29T00:00:00Z", "finished_at": "2026-12-29T00:00:00Z", "pages_read": 1, "items_seen": 2, "items_included": 2, "items_excluded": 0, "excluded_reason_counts": {}, "error_code": null, "error_message": null },
+    { "source": "stack_overflow", "status": "not_run", "cli_name": null, "cli_version": null, "command_template": "not run", "query_summary": "not run", "window_start": "2026-11-29", "window_end": "2026-12-29", "started_at": "2026-12-29T00:00:00Z", "finished_at": "2026-12-29T00:00:00Z", "pages_read": 0, "items_seen": 0, "items_included": 0, "items_excluded": 0, "excluded_reason_counts": {}, "error_code": "CLI_NOT_AVAILABLE", "error_message": "not installed" }
+  ],
+  "records": [
+    { "record_id": "github:example-1", "source": "github", "external_id": "example-1", "url": "https://github.com/microsoft/vscode/issues/1", "title": "Agent cannot finish a task", "published_at": "2026-12-23T00:00:00Z", "retrieved_at": "2026-12-29T00:00:00Z", "product": "vscode_ai", "feature": "agent", "feedback_type": "bug_or_regression", "sentiment": "unclear", "emotion": "none", "emotions": [], "sentiment_evidence": "", "barrier_severity": "unknown", "excerpt": "Agent cannot finish the task.", "summary_zh": "Agent 无法完成任务。", "confidence": "low", "environment": {}, "duplicate_group_id": null, "review_status": "unreviewed", "analysis_status": "pending" },
+    { "record_id": "github:example-2", "source": "github", "external_id": "example-2", "url": "https://github.com/microsoft/vscode/issues/2", "title": "How to configure chat context?", "published_at": "2026-12-24T00:00:00Z", "retrieved_at": "2026-12-29T00:00:00Z", "product": "vscode_ai", "feature": "chat_ask", "feedback_type": "usage_question", "sentiment": "unclear", "emotion": "none", "emotions": [], "sentiment_evidence": "", "barrier_severity": "unknown", "excerpt": "How do I configure chat context?", "summary_zh": "用户询问如何设置上下文。", "confidence": "low", "environment": {}, "duplicate_group_id": null, "review_status": "unreviewed", "analysis_status": "pending" }
+  ]
+}
