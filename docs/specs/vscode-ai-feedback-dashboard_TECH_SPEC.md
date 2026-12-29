@@ -107,7 +107,7 @@ Content-Type: application/json
 - Summary: 反馈数、负向占比（negative / explicit non-unclear count）、待复核数、主要功能主题。
 - Main view: filterable evidence table/list with feature, type, sentiment, date, concise excerpt, confidence; controls for sentiment, feature, text search.
 - Detail view: original title, summary, excerpt, classification evidence, separate feedback type/barrier, environment, and external link.
-- First client mount auto-posts analysis only when batch is not already complete. Show `Loading`, `Ready`, `NeedsReview`, `ProviderError`, and empty/invalid batch states.
+- First client mount calls the analysis endpoint to validate the batch input digest; unchanged complete results are reused without a paid model request. Show `Loading`, `Ready`, `NeedsReview`, `ProviderError`, and empty/invalid batch states.
 - No manual “analyze” requirement, no synthetic records, no direct community API fetch. `375px` / `1440px` layout and keyboard-accessible controls >=44px.
 - When file is missing, explain expected path and show empty recovery state. Do not display fake metrics.
 

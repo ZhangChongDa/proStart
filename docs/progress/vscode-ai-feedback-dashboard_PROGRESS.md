@@ -9,7 +9,7 @@
 | --- | --- | --- | --- | --- | --- |
 | STEP-01 | 产品与数据契约、批次 schema、测试夹具 | DONE | `PRODUCT.md`, `docs/specs/*`, `shared/vscode-ai-feedback.ts`, `tests/fixtures/vscode-ai-feedback/*`, user batch | contract 5/5; typecheck 0; diff check 0 | 5701b5f |
 | STEP-02 | OpenRouter 分析服务和本地 JSON 持久化 | DONE | `server/utils/vscode-ai-feedback.ts`, `server/api/feedback*`, service tests, batch JSON | contract + service 10/10; real model 15/15; typecheck 0 | ea278cc + cache fix |
-| STEP-03 | Dashboard 页面与交互 | TODO | app/pages/index.vue, app/app.vue | - | - |
+| STEP-03 | Dashboard 页面与交互 | DONE | app/pages/index.vue, app/app.vue, technical spec | typecheck 0; browser filters/detail/F5 verified | staged UI commit |
 | STEP-04 | 响应式、模型 smoke、构建与盲审 | TODO | docs/progress only | - | - |
 
 ## 需求与数据边界
@@ -46,3 +46,10 @@
 - **证据与 Commit**：回归测试 `changed evidence for the same record id invalidates the model cache` 在旧逻辑 RED（reused true），修复后 contract + service 10/10 GREEN；`yarn typecheck` exit 0；`git diff --check` exit 0。真实批次仅迁移摘要，未重新付费调用模型。
 - **模拟边界与仍缺什么**：修改原文的负向样本由 `tests/fixtures/vscode-ai-feedback/valid-batch.json` 派生在临时目录执行；锁仅支持单进程本地演示。模型内部推理未观测，不将其作为已证实根因。
 - **唯一下一步**：STEP-03 Dashboard 完成筛选、详情和响应式验证。
+
+### STEP-03 证据
+
+- **完成 Step & 用户新增能做什么**：首页现为真实批次 Dashboard，显示数据覆盖、负向占比、功能建议、待复核、主题/情绪图和真实发布日期的每周分布；支持中英文、系统深浅色、搜索/主题/情绪筛选、URL 刷新恢复和原文详情。统计与列表随相同筛选更新，空分母显示破折号。
+- **证据与 Commit**：`yarn typecheck` exit 0；反馈测试 10/10；Playwright 实测 neutral 4 条、Agent 3 条、无匹配 0 条、清除后 15 条；F5 保持 neutral 筛选；详情具名、原文链接可读、Escape 关闭并恢复触发按钮焦点；`git diff --check` exit 0。
+- **模拟边界与仍缺什么**：页面只用根目录真实批次，不注入模拟记录。当前批次 11 负向、4 中性。低置信度待复核属于模型标注提示，没有实现人工修改分类的后台。
+- **唯一下一步**：STEP-04 完成生产构建、375/1440 深浅色截图和密钥泄漏检查后交付本地地址。
